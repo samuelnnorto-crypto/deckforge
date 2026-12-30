@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DeckForge · Spreadsheet to editable slides</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="app.css" />
+    <script src="vendor/fflate.js"></script>
+    <script src="vendor/pptxgen.bundle.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="logo"><img src="mark.svg" alt="" />DeckForge</div>
+      <nav>
+        <a href="samples/northline.xlsx" class="btn" download
+          ><svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+          </svg>
+          Sample XLSX</a
+        ><button id="save" class="main">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+          </svg>
+          Export PowerPoint
+        </button>
+      </nav>
+    </header>
+    <div class="wrap">
+      <div class="row title">
+        <div>
+          <p class="eyebrow">Workspace / Monthly reports</p>
+          <h1>Business review</h1>
+        </div>
+        <span class="chip">4 slides · 16:9 · Editable</span>
+      </div>
+      <main>
+        <aside class="block">
+          <h3>Data source</h3>
+          <button id="pick">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5" />
+            </svg>
+            Import .xlsx</button
+          ><input id="file" type="file" accept=".xlsx" hidden />
+          <p id="source"></p>
+          <p class="muted">
+            Use the sample columns on the first sheet. Enter month labels as
+            text and amounts in USD.
+          </p>
+          <hr />
+          <label
+            >Report title<input
+              id="title"
+              value="Northline Supply"
+              maxlength="32" /></label
+          ><span class="label">Color theme</span>
+          <div class="flex" id="colors"></div>
+          <hr />
+          <button id="reset">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 10a9 9 0 1 1 1 7M3 4v6h6" />
+            </svg>
+            Restore sample
+          </button>
+        </aside>
+        <div>
+          <div class="slide" id="slide"></div>
+          <div id="rail"></div>
+        </div>
+      </main>
+      <section class="block data">
+        <div class="row">
+          <div>
+            <h3>Monthly figures</h3>
+            <small>Edit any cell to update the deck. Use 2–12 periods.</small>
+          </div>
+          <button id="add">＋ Add month</button>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Revenue ($)</th>
+                <th>Cost ($)</th>
+                <th>Orders</th>
+                <th>Margin</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p id="error" role="alert"></p>
+      </section>
+      <footer class="row">
+        <span>Local processing · Unsaved changes stay in this tab</span
+        ><a href="https://github.com/samuelnnorto-crypto/deckforge"
+          >Guide &amp; source ↗</a
+        >
+      </footer>
+    </div>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
